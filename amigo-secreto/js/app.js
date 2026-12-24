@@ -30,15 +30,14 @@ function sortear() {
         return;
     }
   embaralhar(amigos);
-  let sorteio = document.getElementById('lista-sorteio')
+  const sorteio = document.getElementById('lista-sorteio');
+  sorteio.replaceChildren();
 
   for (let i = 0; i < amigos.length; i++) {
-    if (i == amigos.length - 1) {
-        sorteio.innerHTML = sorteio.innerHTML + amigos[i] + ' --> ' + amigos[0] + '<br>'
-    } else {
-        sorteio.innerHTML = sorteio.innerHTML + amigos[i] + ' --> ' + amigos[i + 1] + '<br>'
-    }
-    
+    const proximo = i === amigos.length - 1 ? amigos[0] : amigos[i + 1];
+    const linha = document.createElement('span');
+    linha.textContent = amigos[i] + ' --> ' + proximo;
+    sorteio.append(linha, document.createElement('br'));
   }
 }
 
@@ -51,6 +50,6 @@ function embaralhar(lista) {
 
 function reiniciar() {
     amigos = [];
-    document.getElementById('lista-amigos').innerHTML = '';
-    document.getElementById('lista-sorteio').innerHTML = '';
+    document.getElementById('lista-amigos').textContent = '';
+    document.getElementById('lista-sorteio').replaceChildren();
 }
